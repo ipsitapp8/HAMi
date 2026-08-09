@@ -17,6 +17,10 @@ Importable Grafana dashboards for the metrics HAMi exposes through Prometheus.
 
 ## Import
 
+For clusters running the Grafana [dashboard sidecar](https://github.com/grafana/helm-charts/tree/main/charts/grafana#sidecar-for-dashboards),
+the HAMi Helm chart can provision this dashboard automatically instead of importing it
+by hand — see [`docs/monitoring-dashboard.md`](../docs/monitoring-dashboard.md).
+
 **From the Grafana UI**
 
 1. Go to **Dashboards → New → Import**.

@@ -1,0 +1,23 @@
+{{- if .Values.grafana.enabled }}
+# Grafana dashboard, auto-discovered by the Grafana sidecar via the
+# grafana_dashboard label (see https://github.com/grafana/helm-charts/tree/main/charts/grafana#sidecar-for-dashboards).
+# Requires .Values.prometheus.enabled so the underlying HAMi metrics are scraped.
+#
+# The packaged JSON below is a copy of /dashboards/hami-vgpu-dashboard.json kept
+# in the chart directory because Helm can only package files under the chart root.
+# Keep the two in sync when editing panels.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "hami-vgpu.fullname" . }}-dashboard
+  namespace: {{ include "hami-vgpu.namespace" . }}
+  labels:
+    grafana_dashboard: "1"
+    {{- include "hami-vgpu.labels" . | nindent 4 }}
+    {{- with .Values.global.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+data:
+  hami-vgpu-dashboard.json: |
+{{ .Files.Get "dashboards/hami-vgpu-dashboard.json" | indent 4 }}
+{{- end }}

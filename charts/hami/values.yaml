@@ -543,6 +543,12 @@ legacyMetrics: false
 prometheus:
   enabled: false
 
+# Provisions the bundled Grafana dashboard (dashboards/hami-vgpu-dashboard.json)
+# as a ConfigMap labeled for auto-discovery by the Grafana sidecar. Requires
+# prometheus.enabled so the dashboard's queries have data to render.
+grafana:
+  enabled: false
+
 # Device config overrides
 # If content is set under device-config.content, it will be used as the device-config.yaml
 # payload in the hami-scheduler-device ConfigMap instead of files/device-config.yaml or the default config.
